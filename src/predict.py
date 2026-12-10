@@ -7,21 +7,34 @@ import tensorflow as tf
 # Ordre identique à celui utilisé pendant l'entraînement
 CLASS_NAMES = ["500", "1000", "2000", "5000", "10000"]
 
-MODEL_PATH = "models/finetuning_best.keras"
+MODEL_PATH = Path("models/version_2/finetuning_best.keras")
 IMG_SIZE = (224, 224)
+
+# Seuil minimal de confiance
+CONFIDENCE_THRESHOLD = 80.0
 
 
 def predict_banknote(image_path):
 
-    if not Path(image_path).is_file():
+    image_path = Path(image_path)
+
+    # Vérification de l'image
+    if not image_path.is_file():
         print("Erreur : image introuvable.")
         return
 
+    # Vérification du modèle
+    if not MODEL_PATH.is_file():
+        print("Erreur : modèle introuvable.")
+        return
+
+    # Chargement du modèle
     model = tf.keras.models.load_model(
         MODEL_PATH,
         compile=False
     )
 
+    # Chargement et préparation de l'image
     image = tf.keras.utils.load_img(
         image_path,
         target_size=IMG_SIZE,
@@ -31,6 +44,7 @@ def predict_banknote(image_path):
     image_array = tf.keras.utils.img_to_array(image)
     image_array = np.expand_dims(image_array, axis=0)
 
+    # Prédiction
     predictions = model.predict(image_array, verbose=0)[0]
 
     predicted_index = np.argmax(predictions)
@@ -38,14 +52,17 @@ def predict_banknote(image_path):
     confidence = predictions[predicted_index] * 100
 
     print("\n========== RESULTAT ==========")
-    print("Image :", image_path)
-    print("Coupure prédite :", predicted_class, "FCFA")
-    print(f"Score du modèle : {confidence:.2f}%")
 
-    print("\nProbabilités de sortie par classe :")
+    # Vérification du seuil de confiance
+    if confidence >= CONFIDENCE_THRESHOLD:
 
-    for i, class_name in enumerate(CLASS_NAMES):
-        print(f"{class_name} FCFA : {predictions[i] * 100:.2f}%")
+        print("Valeur du billet :", predicted_class, "FCFA")
+        print(f"Confiance : {confidence:.2f}%")
+
+    else:
+
+        print("Reprends la photo.")
+        print(f"Confiance insuffisante : {confidence:.2f}%")
 
 
 if __name__ == "__main__":

@@ -5,8 +5,8 @@ import random
 from PIL import Image
 
 # Configuration
-RAW_DIR = Path("../dataset/version_1/raw")
-OUTPUT_DIR = Path("../dataset/version_1")
+RAW_DIR = Path("dataset/version_2/raw")
+OUTPUT_DIR = Path("dataset/version_2")
 
 CLASSES = ["500", "1000", "2000", "5000", "10000"]
 
@@ -31,9 +31,15 @@ def is_valid_image(image_path):
 
 def prepare_dataset():
 
+    # Nettoyage des anciennes séparations
     for split in ["train", "val", "test"]:
+        split_folder = OUTPUT_DIR / split
+
+        if split_folder.exists():
+            shutil.rmtree(split_folder)
+
         for denomination in CLASSES:
-            folder = OUTPUT_DIR / split / denomination
+            folder = split_folder / denomination
             folder.mkdir(parents=True, exist_ok=True)
 
     for denomination in CLASSES:

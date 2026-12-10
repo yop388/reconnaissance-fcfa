@@ -19,9 +19,11 @@ from data_loader import load_datasets
 # 1. CONFIGURATION
 # ==========================================
 
-MODEL_PATH = "models/finetuning_best.keras"
-RESULTS_DIR = Path("results")
-RESULTS_DIR.mkdir(exist_ok=True)
+MODEL_PATH = "models/version_2/finetuning_best.keras"
+
+RESULTS_DIR = Path("results/version_2")
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
 
 # ==========================================
 # 2. CHARGEMENT DU DATASET
@@ -29,7 +31,8 @@ RESULTS_DIR.mkdir(exist_ok=True)
 
 _, _, test_ds, class_names = load_datasets()
 
-print("\nClasses :", class_names)
+print("\n========== DATASET VERSION 2 ==========")
+print("Classes :", class_names)
 print("Nombre de classes :", len(class_names))
 
 
@@ -74,7 +77,13 @@ y_pred = np.array(y_pred)
 
 accuracy = accuracy_score(y_true, y_pred)
 
+correct_predictions = int(np.sum(y_true == y_pred))
+total_predictions = len(y_true)
+
 print("\n========== ACCURACY GLOBALE ==========")
+print("Images évaluées :", total_predictions)
+print("Prédictions correctes :", correct_predictions)
+print("Prédictions incorrectes :", total_predictions - correct_predictions)
 print(f"Accuracy : {accuracy:.4f}")
 print(f"Accuracy : {accuracy * 100:.2f}%")
 
@@ -141,7 +150,7 @@ display.plot(
     colorbar=False
 )
 
-plt.title("Matrice de confusion - MobileNetV3-Small")
+plt.title("Matrice de confusion - MobileNetV3-Small - Version 2")
 plt.xlabel("Classe prédite")
 plt.ylabel("Classe réelle")
 plt.tight_layout()
@@ -152,6 +161,7 @@ plt.savefig(
 )
 
 plt.show()
+plt.close(fig)
 
 
 # ==========================================
@@ -172,6 +182,11 @@ predictions_df.to_csv(
     RESULTS_DIR / "test_predictions.csv",
     index=False
 )
+
+
+# ==========================================
+# 9. BILAN FINAL
+# ==========================================
 
 print("\n========== EVALUATION TERMINEE ==========")
 print("Accuracy :", f"{accuracy * 100:.2f}%")

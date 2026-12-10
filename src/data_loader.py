@@ -1,7 +1,8 @@
+
 import tensorflow as tf
 
 # Configuration générale
-DATA_DIR = "dataset/version_1"
+DATA_DIR = "dataset/version_2"
 
 IMG_SIZE = (224, 224)
 BATCH_SIZE = 8
@@ -16,6 +17,15 @@ CLASS_NAMES = [
     "5000",
     "10000"
 ]
+from pathlib import Path
+
+def count_images(directory):
+    extensions = [".jpg", ".jpeg", ".png"]
+
+    return sum(
+        1 for file in Path(directory).rglob("*")
+        if file.is_file() and file.suffix.lower() in extensions
+    )
 
 
 def load_datasets():
@@ -74,13 +84,13 @@ if __name__ == "__main__":
 
     train_ds, val_ds, test_ds, class_names = load_datasets()
 
-    print("\n========== DATASET ==========")
+    print("\n========== DATASET VERSION 2 ==========")
 
     print("Classes :", class_names)
 
-    print("Images Train :", 80)
-    print("Images Validation :", 20)
-    print("Images Test :", 50)
+    print("Images Train :", count_images(f"{DATA_DIR}/train"))
+    print("Images Validation :", count_images(f"{DATA_DIR}/val"))
+    print("Images Test :", count_images(f"{DATA_DIR}/test"))
 
     # Vérification d'un premier batch
     images, labels = next(iter(train_ds))

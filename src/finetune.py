@@ -14,10 +14,12 @@ EPOCHS = 12
 LEARNING_RATE = 0.00001
 UNFREEZE_LAYERS = 30
 
-INITIAL_MODEL = "models/feature_extraction_best.keras"
-BEST_MODEL = "models/finetuning_best.keras"
+# Chemins propres à l'expérience 2
+MODEL_DIR = Path("models/version_2")
+MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
-Path("models").mkdir(exist_ok=True)
+INITIAL_MODEL = MODEL_DIR / "feature_extraction_best.keras"
+BEST_MODEL = MODEL_DIR / "finetuning_best.keras"
 
 
 # ==========================================
@@ -93,7 +95,7 @@ model.compile(
 callbacks = [
 
     tf.keras.callbacks.ModelCheckpoint(
-        filepath=BEST_MODEL,
+        filepath=str(BEST_MODEL),
         monitor="val_loss",
         mode="min",
         save_best_only=True,

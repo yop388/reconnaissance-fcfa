@@ -14,12 +14,13 @@ from model import build_model
 EPOCHS = 25
 LEARNING_RATE = 0.001
 
-MODEL_DIR = Path("models")
+# Répertoire propre à l'expérience 2
+MODEL_DIR = Path("models/version_2")
 MODEL_DIR.mkdir(parents=True, exist_ok=True)
 
 BEST_MODEL_PATH = MODEL_DIR / "feature_extraction_best.keras"
-HISTORY_PATH = Path("results") / "training_history.csv"
 
+HISTORY_PATH = Path("results/version_2") / "training_history.csv"
 HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 
@@ -30,6 +31,7 @@ HISTORY_PATH.parent.mkdir(parents=True, exist_ok=True)
 train_ds, val_ds, test_ds, class_names = load_datasets()
 
 print("\n========== CONFIGURATION ==========")
+print("Dataset : version_2")
 print("Classes :", class_names)
 print("Nombre de classes :", len(class_names))
 print("Nombre d'images d'entraînement : 80")
@@ -60,8 +62,6 @@ model.summary()
 
 callbacks = [
 
-    # Sauvegarde le modèle ayant la meilleure
-    # performance sur les données de validation.
     tf.keras.callbacks.ModelCheckpoint(
         filepath=str(BEST_MODEL_PATH),
         monitor="val_loss",
@@ -70,8 +70,6 @@ callbacks = [
         verbose=1
     ),
 
-    # Arrête l'entraînement si la validation
-    # ne s'améliore plus après 6 epochs.
     tf.keras.callbacks.EarlyStopping(
         monitor="val_loss",
         patience=6,
@@ -79,8 +77,6 @@ callbacks = [
         verbose=1
     ),
 
-    # Diminue le learning rate lorsque la
-    # progression sur la validation stagne.
     tf.keras.callbacks.ReduceLROnPlateau(
         monitor="val_loss",
         factor=0.3,
