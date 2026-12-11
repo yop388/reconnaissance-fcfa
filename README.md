@@ -157,9 +157,7 @@ La licence annoncée pour le dataset source est CC BY 4.0.
 
 Les images retenues ont été organisées manuellement afin de constituer cinq classes de 30 images chacune.
 
-Source du dataset : [XOF Money Recognition – Roboflow Universe](https://universe.roboflow.com/)
-
-*La page exacte du dataset utilisé doit être renseignée dans cette documentation avant diffusion.*
+Source du dataset : [XOF Money Recognition – Roboflow Universe](https://universe.roboflow.com/beetho-argt8/xof-money-recognition/dataset/2)
 
 ## 5. Préparation et chargement des images
 
